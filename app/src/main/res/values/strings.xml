@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LitePresence</string>
+    <string name="a11y_label">LitePresence (deteksi aplikasi)</string>
+    <string name="a11y_desc">Hanya mengetahui nama aplikasi yang sedang terbuka agar bisa ditampilkan sebagai Rich Presence di Discord. Tidak membaca isi layar, ketikan, atau kata sandi.</string>
+</resources>

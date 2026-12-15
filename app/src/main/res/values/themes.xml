@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LitePresence" parent="android:Theme.DeviceDefault.Light">
+        <!-- targetSdk 35: Android 15 memaksa edge-to-edge. Layar di sini tidak mengurus inset, jadi tetap pakai tata letak klasik. -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Layar pengaturan. Kunci dan nilai bawaan harus sama dengan Cfg.java
+  (diperiksa oleh tools/check_consistency.py).
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="Akun &amp; koneksi">
+        <ListPreference
+            android:key="status"
+            android:title="Status Discord"
+            android:summary="%s"
+            android:dialogTitle="Status Discord"
+            android:entries="@array/status_entries"
+            android:entryValues="@array/status_values"
+            android:defaultValue="online" />
+        <SwitchPreference
+            android:key="afk"
+            android:title="Tandai sebagai AFK"
+            android:summary="Aktif: notifikasi Discord tetap masuk ke ponsel kamu meski presence ini tampil. Matikan bila ingin dianggap sedang aktif di perangkat ini."
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="platform"
+            android:title="Perangkat yang dilaporkan"
+            android:summary="%s"
+            android:dialogTitle="Perangkat yang dilaporkan"
+            android:entries="@array/platform_entries"
+            android:entryValues="@array/platform_values"
+            android:defaultValue="desktop" />
+        <EditTextPreference
+            android:key="appid"
+            android:title="Application ID (opsional)"
+            android:dialogTitle="Application ID"
+            android:dialogMessage="Buat aplikasi di Discord Developer Portal lalu salin Application ID-nya (angka saja). Wajib diisi bila ingin memakai gambar dari URL atau tombol (button) pada presence. Kosong = tanpa gambar dan tanpa tombol."
+            android:inputType="number"
+            android:maxLength="25"
+            android:defaultValue="" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Deteksi aplikasi">
+        <ListPreference
+            android:key="detect"
+            android:title="Cara mendeteksi"
+            android:summary="%s"
+            android:dialogTitle="Cara mendeteksi aplikasi"
+            android:entries="@array/detect_entries"
+            android:entryValues="@array/detect_values"
+            android:defaultValue="a11y" />
+        <ListPreference
+            android:key="poll"
+            android:title="Interval polling Usage Stats"
+            android:summary="%s"
+            android:dialogTitle="Interval polling"
+            android:entries="@array/poll_entries"
+            android:entryValues="@array/poll_values"
+            android:defaultValue="3" />
+        <ListPreference
+            android:key="debounce"
+            android:title="Tunda perubahan aplikasi"
+            android:summary="%s"
+            android:dialogTitle="Tunda perubahan aplikasi"
+            android:entries="@array/debounce_entries"
+            android:entryValues="@array/debounce_values"
+            android:defaultValue="2" />
+        <ListPreference
+            android:key="home"
+            android:title="Saat di layar utama"
+            android:summary="%s"
+            android:dialogTitle="Saat di layar utama"
+            android:entries="@array/home_entries"
+            android:entryValues="@array/home_values"
+            android:defaultValue="clear" />
+        <ListPreference
+            android:key="appmode"
+            android:title="Aplikasi yang ditampilkan"
+            android:summary="%s"
+            android:dialogTitle="Aplikasi yang ditampilkan"
+            android:entries="@array/appmode_entries"
+            android:entryValues="@array/appmode_values"
+            android:defaultValue="all" />
+        <EditTextPreference
+            android:key="ignore"
+            android:title="Abaikan paket tambahan"
+            android:dialogTitle="Abaikan paket tambahan"
+            android:dialogMessage="Nama paket aplikasi yang tidak boleh mengubah presence, dipisah koma, spasi, atau baris baru. Contoh: com.whatsapp, com.android.settings. Pengaturan per aplikasi yang lebih mudah ada di menu Daftar aplikasi."
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:defaultValue="" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Tampilan presence">
+        <ListPreference
+            android:key="ptype"
+            android:title="Jenis aktivitas"
+            android:summary="%s"
+            android:dialogTitle="Jenis aktivitas"
+            android:entries="@array/ptype_entries"
+            android:entryValues="@array/ptype_values"
+            android:defaultValue="0" />
+        <EditTextPreference
+            android:key="pname"
+            android:title="Nama aktivitas"
+            android:dialogTitle="Nama aktivitas"
+            android:dialogMessage="Teks utama, mis. Bermain (nama). Variabel: {app} nama aplikasi, {pkg} nama paket, {battery} baterai, {charging} ⚡ bila mengisi daya, {net} Wi-Fi/Seluler/Offline, {model} model ponsel, {time} jam. Pengaturan per aplikasi bisa menimpa ini."
+            android:inputType="text"
+            android:maxLength="128"
+            android:defaultValue="{app}" />
+        <EditTextPreference
+            android:key="pdetails"
+            android:title="Baris detail"
+            android:dialogTitle="Baris detail"
+            android:dialogMessage="Baris kedua. Variabel sama seperti nama aktivitas. Kosongkan untuk menyembunyikan."
+            android:inputType="text"
+            android:maxLength="128"
+            android:defaultValue="Menggunakan {app}" />
+        <EditTextPreference
+            android:key="pstate"
+            android:title="Baris status"
+            android:dialogTitle="Baris status"
+            android:dialogMessage="Baris ketiga, mis. baterai {battery} {charging}. Variabel sama seperti nama aktivitas. Kosongkan untuk menyembunyikan."
+            android:inputType="text"
+            android:maxLength="128"
+            android:defaultValue="" />
+        <ListPreference
+            android:key="timer"
+            android:title="Timer"
+            android:summary="%s"
+            android:dialogTitle="Timer"
+            android:entries="@array/timer_entries"
+            android:entryValues="@array/timer_values"
+            android:defaultValue="app" />
+        <ListPreference
+            android:key="imgmode"
+            android:title="Gambar besar"
+            android:summary="%s"
+            android:dialogTitle="Gambar besar"
+            android:entries="@array/imgmode_entries"
+            android:entryValues="@array/imgmode_values"
+            android:defaultValue="fixed" />
+        <EditTextPreference
+            android:key="bigurl"
+            android:title="URL gambar besar"
+            android:dialogTitle="URL gambar besar"
+            android:dialogMessage="Alamat gambar (https://...). Dipakai bila mode gambar = tetap, atau sebagai cadangan bila ikon Play Store tidak ditemukan. Butuh Application ID."
+            android:inputType="textUri"
+            android:maxLength="256"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="bigtext"
+            android:title="Teks gambar besar"
+            android:dialogTitle="Teks gambar besar"
+            android:dialogMessage="Muncul saat kursor diarahkan ke gambar besar. Boleh memakai variabel."
+            android:inputType="text"
+            android:maxLength="128"
+            android:defaultValue="{app}" />
+        <EditTextPreference
+            android:key="smallurl"
+            android:title="URL gambar kecil"
+            android:dialogTitle="URL gambar kecil"
+            android:dialogMessage="Alamat gambar kecil di pojok gambar besar (https://...). Butuh Application ID."
+            android:inputType="textUri"
+            android:maxLength="256"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="smalltext"
+            android:title="Teks gambar kecil"
+            android:dialogTitle="Teks gambar kecil"
+            android:dialogMessage="Boleh memakai variabel."
+            android:inputType="text"
+            android:maxLength="128"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="b1l"
+            android:title="Tombol 1: teks"
+            android:dialogTitle="Tombol 1: teks"
+            android:dialogMessage="Maksimal 32 karakter. Tombol hanya muncul bila Application ID terisi dan URL tombol valid."
+            android:inputType="text"
+            android:maxLength="32"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="b1u"
+            android:title="Tombol 1: URL"
+            android:dialogTitle="Tombol 1: URL"
+            android:dialogMessage="Harus diawali http:// atau https://"
+            android:inputType="textUri"
+            android:maxLength="500"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="b2l"
+            android:title="Tombol 2: teks"
+            android:dialogTitle="Tombol 2: teks"
+            android:dialogMessage="Maksimal 32 karakter."
+            android:inputType="text"
+            android:maxLength="32"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="b2u"
+            android:title="Tombol 2: URL"
+            android:dialogTitle="Tombol 2: URL"
+            android:dialogMessage="Harus diawali http:// atau https://"
+            android:inputType="textUri"
+            android:maxLength="500"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="streamurl"
+            android:title="URL siaran (jenis Menyiarkan)"
+            android:dialogTitle="URL siaran"
+            android:dialogMessage="Hanya dipakai bila jenis aktivitas = Menyiarkan. Discord biasanya hanya menerima tautan Twitch atau YouTube."
+            android:inputType="textUri"
+            android:maxLength="256"
+            android:defaultValue="" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Hemat daya &amp; aktif 24 jam">
+        <ListPreference
+            android:key="screenoff"
+            android:title="Saat layar mati"
+            android:summary="%s"
+            android:dialogTitle="Saat layar mati"
+            android:entries="@array/screenoff_entries"
+            android:entryValues="@array/screenoff_values"
+            android:defaultValue="disconnect" />
+        <ListPreference
+            android:key="offdelay"
+            android:title="Tunggu sebelum aksi layar mati"
+            android:summary="%s"
+            android:dialogTitle="Tunggu sebelum aksi layar mati"
+            android:entries="@array/offdelay_entries"
+            android:entryValues="@array/offdelay_values"
+            android:defaultValue="60" />
+        <SwitchPreference
+            android:key="wakelock"
+            android:title="Tahan CPU tetap bangun"
+            android:summary="Wake lock parsial selama terhubung, agar koneksi tidak putus saat layar mati. Lebih boros baterai; biasanya tidak perlu."
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="wifionly"
+            android:title="Hanya lewat Wi-Fi"
+            android:summary="Putuskan presence saat memakai data seluler."
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="minbat"
+            android:title="Berhenti bila baterai di bawah"
+            android:summary="%s"
+            android:dialogTitle="Berhenti bila baterai di bawah"
+            android:entries="@array/minbat_entries"
+            android:entryValues="@array/minbat_values"
+            android:defaultValue="0" />
+        <ListPreference
+            android:key="refresh"
+            android:title="Kirim ulang presence berkala"
+            android:summary="%s"
+            android:dialogTitle="Kirim ulang presence berkala"
+            android:entries="@array/refresh_entries"
+            android:entryValues="@array/refresh_values"
+            android:defaultValue="0" />
+        <SwitchPreference
+            android:key="boot"
+            android:title="Mulai otomatis saat ponsel menyala"
+            android:summary="Menjalankan layanan setelah ponsel di-restart (bila sakelar utama aktif)."
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Cadangan">
+        <Preference
+            android:key="export"
+            android:title="Salin pengaturan ke clipboard"
+            android:summary="Termasuk aturan per aplikasi. Token login tidak pernah ikut disalin." />
+        <Preference
+            android:key="import"
+            android:title="Tempel pengaturan dari clipboard"
+            android:summary="Hanya pengaturan LitePresence yang valid yang diterapkan." />
+        <Preference
+            android:key="reset"
+            android:title="Kembalikan ke bawaan"
+            android:summary="Login tetap tersimpan." />
+    </PreferenceCategory>
+</PreferenceScreen>

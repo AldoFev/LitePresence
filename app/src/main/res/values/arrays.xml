@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pilihan untuk ListPreference di res/xml/settings.xml. Nilai (values) harus sama dengan yang dibaca Engine/Cfg. -->
+<resources>
+    <string-array name="status_entries">
+        <item>Online</item>
+        <item>Idle (bulan sabit)</item>
+        <item>Jangan ganggu (merah)</item>
+        <item>Tak terlihat</item>
+    </string-array>
+    <string-array name="status_values">
+        <item>online</item>
+        <item>idle</item>
+        <item>dnd</item>
+        <item>invisible</item>
+    </string-array>
+
+    <string-array name="platform_entries">
+        <item>Desktop (meniru klien desktop, paling kompatibel)</item>
+        <item>Android (perangkat seluler)</item>
+    </string-array>
+    <string-array name="platform_values">
+        <item>desktop</item>
+        <item>android</item>
+    </string-array>
+
+    <string-array name="detect_entries">
+        <item>Aksesibilitas (instan, paling hemat)</item>
+        <item>Usage Stats (polling, tanpa aksesibilitas)</item>
+    </string-array>
+    <string-array name="detect_values">
+        <item>a11y</item>
+        <item>usage</item>
+    </string-array>
+
+    <string-array name="poll_entries">
+        <item>2 detik</item>
+        <item>3 detik</item>
+        <item>5 detik</item>
+        <item>10 detik</item>
+        <item>15 detik</item>
+        <item>30 detik</item>
+    </string-array>
+    <string-array name="poll_values">
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>30</item>
+    </string-array>
+
+    <string-array name="debounce_entries">
+        <item>Langsung</item>
+        <item>1 detik</item>
+        <item>2 detik</item>
+        <item>3 detik</item>
+        <item>5 detik</item>
+        <item>10 detik</item>
+    </string-array>
+    <string-array name="debounce_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+    </string-array>
+
+    <string-array name="home_entries">
+        <item>Hapus presence saat di layar utama</item>
+        <item>Pertahankan aplikasi terakhir</item>
+    </string-array>
+    <string-array name="home_values">
+        <item>clear</item>
+        <item>keep</item>
+    </string-array>
+
+    <string-array name="appmode_entries">
+        <item>Semua aplikasi (kecuali yang disembunyikan)</item>
+        <item>Hanya aplikasi yang ditandai Tampilkan</item>
+    </string-array>
+    <string-array name="appmode_values">
+        <item>all</item>
+        <item>listed</item>
+    </string-array>
+
+    <string-array name="ptype_entries">
+        <item>Bermain (Playing)</item>
+        <item>Menyiarkan (Streaming)</item>
+        <item>Mendengarkan (Listening to)</item>
+        <item>Menonton (Watching)</item>
+        <item>Berkompetisi (Competing in)</item>
+    </string-array>
+    <string-array name="ptype_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="timer_entries">
+        <item>Sejak aplikasi dibuka</item>
+        <item>Sejak LitePresence dinyalakan</item>
+        <item>Tanpa timer</item>
+    </string-array>
+    <string-array name="timer_values">
+        <item>app</item>
+        <item>session</item>
+        <item>none</item>
+    </string-array>
+
+    <string-array name="imgmode_entries">
+        <item>Tanpa gambar</item>
+        <item>Gambar tetap (URL di bawah)</item>
+        <item>Ikon dari Play Store (eksperimental)</item>
+    </string-array>
+    <string-array name="imgmode_values">
+        <item>none</item>
+        <item>fixed</item>
+        <item>play</item>
+    </string-array>
+
+    <string-array name="screenoff_entries">
+        <item>Putuskan koneksi (paling hemat)</item>
+        <item>Hapus presence, koneksi tetap hidup</item>
+        <item>Tetap tampil seperti biasa</item>
+    </string-array>
+    <string-array name="screenoff_values">
+        <item>disconnect</item>
+        <item>clear</item>
+        <item>keep</item>
+    </string-array>
+
+    <string-array name="offdelay_entries">
+        <item>Langsung</item>
+        <item>15 detik</item>
+        <item>30 detik</item>
+        <item>1 menit</item>
+        <item>2 menit</item>
+        <item>5 menit</item>
+        <item>10 menit</item>
+    </string-array>
+    <string-array name="offdelay_values">
+        <item>0</item>
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>300</item>
+        <item>600</item>
+    </string-array>
+
+    <string-array name="minbat_entries">
+        <item>Nonaktif</item>
+        <item>10%</item>
+        <item>15%</item>
+        <item>20%</item>
+        <item>30%</item>
+        <item>50%</item>
+    </string-array>
+    <string-array name="minbat_values">
+        <item>0</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+        <item>50</item>
+    </string-array>
+
+    <string-array name="refresh_entries">
+        <item>Nonaktif</item>
+        <item>Tiap 1 menit</item>
+        <item>Tiap 5 menit</item>
+        <item>Tiap 15 menit</item>
+        <item>Tiap 30 menit</item>
+        <item>Tiap 60 menit</item>
+    </string-array>
+    <string-array name="refresh_values">
+        <item>0</item>
+        <item>1</item>
+        <item>5</item>
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
+</resources>
